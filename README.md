@@ -41,7 +41,7 @@ python3 -m http.server 4186 --bind 127.0.0.1
 │   ├── collection/  馆藏对照图
 │   ├── clay-samples/  泥料试样图
 │   └── standards/  标准器渲染图
-├── docs/         开发说明、资料库、改造计划
+├── docs/         架构说明、开发说明、资料库、改造计划
 ├── 预览/         界面截图
 └── 设计样机/     早期地图设计稿
 ```
@@ -55,6 +55,10 @@ python3 -m http.server 4186 --bind 127.0.0.1
 **src/scene** — 绘制与交互。`render.js` 按连续半径轮廓实时绘制器物并提供拾取；`replica-mesh.js` 生成壶盖、壶流、端把与双耳；`motif-editor.js` 提供手绘纹样编辑；其余文件是打包成 JS 的场景贴图与材质数据（内联为 data URI，避免 canvas 跨源污染）。
 
 **src/pages** — 每个页面一个入口文件，负责把数据、场景与 DOM 串起来。
+
+## 延伸阅读
+
+架构分层与各文件职责见 [docs/架构说明.md](docs/架构说明.md)。
 
 ## 数据与存档
 
