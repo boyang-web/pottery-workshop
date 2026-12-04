@@ -17,13 +17,25 @@
   };
 
   // ---------- 导航 ----------
+  // 关卡数量会随内容扩充增长，导航改用折叠菜单，避免页头被撑高。
   const nav = $('#nav');
-  [
+  const jumpLabel = el('label', '跳转到', 'jumpLabel');
+  const jump = el('select');
+  jump.setAttribute('aria-label', '跳转到章节');
+  const options = [
     ...lessons.map((l, i) => [`第${i + 1}关 ${l.title}`, '#lesson-' + l.id]),
+    ['知识库', '#knowledge'],
     ['扩充方式', '#recipe']
-  ].forEach(([label, hash]) => {
-    const a = el('a', label); a.href = hash; nav.append(a);
-  });
+  ];
+  for (const [label, hash] of options) {
+    const o = el('option', label); o.value = hash; jump.append(o);
+  }
+  jump.onchange = () => {
+    const target = document.querySelector(jump.value);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  jumpLabel.append(jump);
+  nav.append(jumpLabel);
 
   // ---------- 关卡资料卡 ----------
   const noteTitles = ['器物与时代', '读器与构造', '泥料与烧成'];

@@ -7,7 +7,7 @@
 .studioActions{display:flex;gap:10px}.studioActions a{display:inline-flex;align-items:center;gap:16px;color:#fff8ed;background:#35483e;text-decoration:none;border-radius:28px;padding:11px 13px 11px 21px;font-size:16px;font-weight:600;transition:background .2s,transform .2s}
 .studioActions span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff22}.studioActions a:hover{background:#506453;transform:translateY(-2px)}
 .galleryFigure{position:relative;isolation:isolate;margin:0;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse at 59% 26%,#63736a 0%,#394e49 32%,#203632 63%,#152320 90%);box-shadow:0 14px 36px #1f31221b;color:#faf5e7}
-.galleryFigure::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(122deg,transparent 22%,#eed9ac12 36%,transparent 56%),url("assets/glaze.webp") center/cover;mix-blend-mode:soft-light;opacity:.22}
+.galleryFigure::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(122deg,transparent 22%,#eed9ac12 36%,transparent 56%),url("../assets/glaze.webp") center/cover;mix-blend-mode:soft-light;opacity:.22}
 .galleryStage{position:relative;height:clamp(355px,53vh,660px);overflow:hidden}
 .galleryStage::before,.galleryStage::after{content:"";position:absolute;pointer-events:none;border-radius:50%;left:50%;top:81%;transform:translate(-50%,-50%)}
 .galleryStage::before{width:57%;height:16%;border:1px solid #cfcea735;box-shadow:0 0 0 12px #c4c5a306,0 0 0 13px #d2d0ac18;background:radial-gradient(ellipse,#b9b69526,transparent 71%)}

@@ -1,5 +1,16 @@
-(()=>{
+// 地图页入口。器物与省域数据来自 src/data，窑口地图以独立 SVG 载入后注入。
+(async()=>{
   const $=id=>document.getElementById(id),skills=window.potterySkills;
+  const host=$('atlasHost');
+  // 地图 SVG 体积较大，外置为独立文件；注入同一文档后才能绑定点击与焦点事件。
+  const svg=await fetch('assets/atlas/china-kilns.svg').then(r=>{
+    if(!r.ok)throw Error('窑口地图载入失败：'+r.status);
+    return r.text();
+  }).catch(err=>{
+    host.textContent='窑口地图未能载入，请通过 HTTP 服务打开本页。';
+    throw err;
+  });
+  host.innerHTML=svg;
   const items=window.replication.lessons;
   let selected=items.find(l=>l.id===location.hash.slice(1))||items[0];
   function btn(text,action,cls=''){const b=document.createElement('button');b.textContent=text;b.onclick=action;b.className=cls;return b;}
@@ -60,4 +71,8 @@
   $('atlas').closest('section').append(dev);
   window.addEventListener('storage',()=>select(selected));
   select(selected);
-})();
+})().catch(err=>{
+  console.error(err);
+  const host=document.getElementById('atlasHost');
+  if(host && !host.children.length)host.textContent='窑口地图未能载入，请确认 assets/atlas/china-kilns.svg 存在。';
+});

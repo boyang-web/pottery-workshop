@@ -5,8 +5,10 @@ Thumbs.db
 # 编辑器
 .vscode/
 .idea/
+*.swp
 
 # 本地服务与临时产物
 *.log
 .cache/
 tmp/
+node_modules/
