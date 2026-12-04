@@ -1,0 +1,72 @@
+:root{--ink:#302921;--muted:#6d6559;--paper:#f6f2e9;--line:#d8d0c2;--red:#9b4c30;--card:#fffbf2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,h4{font-family:"Songti SC","STSong",Georgia,serif;margin:0}
+p{margin:0}
+a{color:var(--red)}
+header{height:70px;background:#2f2c27;color:#f9f2e5;display:flex;align-items:center;justify-content:space-between;padding:0 4vw}
+.brand{display:flex;align-items:center;gap:14px;letter-spacing:.09em}
+.brand svg{width:40px;color:#e9bc91}
+.brand span{height:20px;width:1px;background:#766f61}
+.brand strong{font:600 20px "Songti SC",serif}
+main{max-width:980px;margin:auto;padding:26px 4vw 60px;display:grid;gap:26px}
+.eyebrow{font-size:13px;letter-spacing:.13em;color:var(--muted);margin-bottom:5px}
+nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:#d8cebe;text-decoration:none;font-size:15px}
+nav a:hover{color:#fff}
+/* 关卡卡 */
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lessonhead{display:flex;gap:22px;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line);background:#f4eddd}
+.lessonhead img{width:130px;height:118px;object-fit:contain;background:#e9e4da;border-radius:4px;flex:none}
+.lessonhead .meta{flex:1;min-width:0}
+.lessonhead small{color:var(--muted);letter-spacing:.12em}
+.lessonhead h2{font-size:25px;margin:5px 0 3px}
+.lessonhead .objline{color:var(--muted)}
+.lessonhead .badgeline{margin-top:9px;font-size:14px;color:var(--red)}
+.lessonhead .actions{flex:none}
+.lessonbody{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.lessonbody section{padding:18px 28px}
+.lessonbody section:nth-child(odd){border-right:1px solid var(--line)}
+.lessonbody section:nth-child(n+3){border-top:1px solid var(--line)}
+.lessonbody h3{font-size:15px;color:var(--red);letter-spacing:.1em;margin-bottom:6px}
+.lessonbody p{font-size:15px}
+/* 研习长文 */
+.studycard{border-top:1px solid var(--line);padding:18px 28px;background:#faf6ec}
+.studycard h3{font-size:15px;color:var(--red);letter-spacing:.1em;margin-bottom:4px}
+.studycard h4{font-size:16px;margin-top:12px}
+.studycard p{color:var(--ink);font-size:15px;margin-top:3px}
+/* 手记 */
+.notewrap{border-top:1px solid var(--line);padding:18px 28px}
+.notewrap h3{font-size:15px;color:var(--red);letter-spacing:.1em;margin-bottom:12px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.note{border:1px solid var(--line);border-radius:5px;background:#fff;padding:13px 15px;font-size:14px;display:flex;flex-direction:column;gap:5px}
+.note small{color:var(--muted);letter-spacing:.1em}
+.note b{font-size:15px;font-family:"Songti SC",serif}
+.note p{color:var(--muted)}
+.note a{margin-top:auto;font-size:13px}
+.dim{color:var(--muted)}
+/* 知识库 */
+.kbCount{color:var(--muted);font-size:14px;margin-bottom:8px}
+.kbcat{border-top:1px solid var(--line);padding:4px 0}
+.kbcat>summary{padding:10px 0;font-size:16px}
+.kbcat>summary b{font-family:"Songti SC",serif;font-size:18px}
+.kbcat>summary .dim{font-size:13px;margin-left:10px}
+.kbinner{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:6px 0 14px}
+.kbentry{border:1px solid var(--line);border-radius:5px;background:#fff;padding:14px 16px}
+.kbentry h4{font-size:16px;margin-bottom:6px}
+.kbentry p{font-size:14px;color:var(--ink);margin-top:6px}
+.kbentry .src,.note .src{color:var(--muted);font-size:12.5px;margin-top:8px}
+.note.wide{grid-column:1/-1}
+.notes.wide{grid-template-columns:1fr}
+.deep{background:#faf6ec;margin-top:2px}
+.deep+.notewrap{border-top:0}
+/* 扩充方式 */
+#recipe .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 28px}
+#recipe h2{font-size:20px;margin-bottom:14px}
+#recipe ol{margin:0;padding:0;list-style:none;counter-reset:step}
+#recipe li{counter-increment:step;display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed #e3dccb}
+#recipe li:last-child{border-bottom:0}
+#recipe li::before{content:counter(step,cjk-ideographic);flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--red);border-radius:50%;color:var(--red);font-family:"Songti SC",serif;font-size:16px}
+#recipe li b{display:block;font-family:"Songti SC",serif;font-size:16px;margin-bottom:2px}
+#recipe li p{color:var(--muted);font-size:14.5px}
+@media(max-width:720px){.lessonhead{flex-wrap:wrap}.lessonbody{grid-template-columns:1fr}.lessonbody section:nth-child(odd){border-right:0}.lessonbody section:nth-child(n+2){border-top:1px solid var(--line)}}
